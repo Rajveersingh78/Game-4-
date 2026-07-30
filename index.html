@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Love Prank 💖</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;
+font-family:Arial,sans-serif;background:linear-gradient(135deg,#ffd6e7,#e5d8ff);overflow:hidden}
+.card{width:min(92%,430px);padding:30px 22px;text-align:center;background:#ffffffee;
+border-radius:30px;box-shadow:0 18px 50px #6c3d6930}
+.heart{font-size:62px;animation:p 1.2s infinite}
+@keyframes p{50%{transform:scale(1.12)}}
+h1{margin:5px 0 12px;color:#d83b72}
+p{font-size:18px;line-height:1.5}
+.buttons{height:150px;position:relative;margin-top:15px}
+button{border:0;border-radius:999px;padding:14px 19px;font-size:16px;font-weight:bold;
+cursor:pointer;box-shadow:0 8px 18px #00000018}
+#yes{background:#ff5d91;color:white}
+#no{background:#7569e8;color:white;position:absolute;left:50%;transform:translateX(-50%);top:70px}
+#result{font-size:20px;font-weight:bold;min-height:55px;margin-top:10px}
+.heartfall{position:fixed;top:-30px;font-size:25px;animation:fall 3s linear forwards;pointer-events:none}
+@keyframes fall{to{transform:translateY(110vh) rotate(360deg);opacity:0}}
+</style>
+</head>
+<body>
+<div class="card">
+<div class="heart">💖</div>
+<h1>Ek Important Sawal 😳</h1>
+<p id="question">Kya tum mujhse pyaar karti ho? 🥰</p>
+
+<div class="buttons">
+<button id="yes" onclick="love()">Haan, main tumse pyaar karti hu ❤️</button>
+<button id="no" onmouseenter="runAway()" ontouchstart="runAway()" onclick="noLove()">Main tumse pyaar nahi karti 😏</button>
+</div>
+
+<div id="result"></div>
+</div>
+
+<script>
+let tries=0;
+function love(){
+ document.getElementById('result').innerHTML="Awww! 🥹❤️ Mujhe pata tha! Tumne sach bol diya 😘";
+ hearts(30);
+ document.getElementById('question').textContent="💕 Love confirmed! 💕";
+}
+function noLove(){
+ document.getElementById('result').innerHTML="😂 Nice try! Is button ko bhi tumse bhaagna hai!";
+ runAway();
+}
+function runAway(){
+ tries++;
+ const b=document.getElementById('no');
+ const area=document.querySelector('.buttons');
+ const maxX=Math.max(0,area.clientWidth-b.offsetWidth);
+ const maxY=Math.max(0,area.clientHeight-b.offsetHeight);
+ b.style.left=Math.random()*maxX+"px";
+ b.style.top=Math.random()*maxY+"px";
+ b.style.transform="none";
+ if(tries>=5){
+  document.getElementById('result').innerHTML="🤣 Itni baar try karke bhi 'No' nahi bol paayi!";
+ }
+}
+function hearts(n){
+ for(let i=0;i<n;i++){
+  let h=document.createElement('span');
+  h.className='heartfall';
+  h.textContent=['❤️','💕','💖','💗','✨'][Math.floor(Math.random()*5)];
+  h.style.left=Math.random()*100+'vw';
+  h.style.animationDelay=Math.random()*1.5+'s';
+  document.body.appendChild(h);
+  setTimeout(()=>h.remove(),3500);
+ }
+}
+</script>
+</body>
+</html>
